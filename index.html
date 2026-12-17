@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Shirt Shop™, Lagos — Shop & Order</title>
+  <title>The Shirt Shop™, Lagos — Plain Cotton Heavyweight Tees</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,7 +21,7 @@
       max-width: 420px;
       width: 100%;
       border-radius: 16px;
-      padding: 36px 28px;
+      padding: 32px 24px;
       text-align: center;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
     }
@@ -32,75 +32,171 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #555;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     h1 {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.5px;
-      margin-bottom: 12px;
-      line-height: 1.25;
+      margin-bottom: 8px;
     }
-    p {
-      font-size: 15px;
-      color: #444;
-      line-height: 1.55;
-      margin-bottom: 24px;
-    }
-    .features {
-      text-align: left;
-      background: #fafafa;
-      border: 1px solid #eee;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 26px;
+    p.sub {
       font-size: 14px;
-      color: #333;
-      line-height: 1.7;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .q-label {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .opt-btn {
+      background: #fafafa;
+      border: 1.5px solid #e2e2e2;
+      color: #111;
+      border-radius: 10px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #666;
+      margin-top: 2px;
+    }
+    .opt-btn.active {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+    .opt-btn.active span {
+      color: #cccccc;
+    }
+    .price-box {
+      background: #f8f8f8;
+      border: 1px solid #eaeaea;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .price-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -0.5px;
+    }
+    .price-note {
+      font-size: 13px;
+      color: #555;
+      margin-top: 4px;
     }
     .cta-btn {
       display: block;
       width: 100%;
-      background-color: #111111;
+      background-color: #25D366;
       color: #ffffff;
       text-decoration: none;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 16px 20px;
       border-radius: 12px;
-      transition: background-color 0.2s ease;
+      transition: opacity 0.2s ease;
     }
-    .cta-btn:hover {
-      background-color: #2c2c2c;
-    }
-    .footer {
-      margin-top: 20px;
+    .cta-btn:hover { opacity: 0.92; }
+    .preview {
+      margin-top: 14px;
       font-size: 12px;
-      color: #888;
+      color: #666;
+      text-align: left;
+      line-height: 1.4;
+      padding: 0 4px;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge">Lagos • Worldwide Shipping</div>
-    <h1>The Shirt Shop™, Lagos</h1>
-    <p>Explore our latest heavyweight plain tees at Wholesale pricing, both in 280gsm & 320gsm. Send a message to view available colors, sizes, and pricing.</p>
-    
-    <div class="features">
-      • <strong>Premium Heavyweight Fabrics</strong> (280–320 GSM)<br />
-      • <strong>Retail &amp; Wholesale</strong> Available<br />
-      • <strong>Fast Delivery</strong> Across Lagos &amp; All States
+    <div class="badge">Lagos • Plain Cotton Heavyweight Tees</div>
+    <h1>Select Your Fabric &amp; Quantity</h1>
+    <p class="sub">Pick your preferred GSM and order type to see pricing and order on WhatsApp.</p>
+
+    <div class="q-label">1. Which fabric weight?</div>
+    <div class="options" id="gsm-group">
+      <button type="button" class="opt-btn active" onclick="selectOption('gsm', '280 GSM', this)">280 GSM</button>
+      <button type="button" class="opt-btn" onclick="selectOption('gsm', '320 GSM', this)">320 GSM</button>
     </div>
 
-    <!-- Replace 2348012345678 with your real WhatsApp number -->
-    <a 
-      class="cta-btn" 
-      href="https://wa.me/2347026224227?text=Hi%2C%20I%20saw%20your%20ad%20on%20Snapchat%20and%20I%27d%20like%20to%20see%20the%20available%20clothes%20and%20prices."
-    >
-      Chat on WhatsApp to Buy Now
-    </a>
+    <div class="q-label">2. How many pieces?</div>
+    <div class="options" id="type-group">
+      <button type="button" class="opt-btn active" onclick="selectOption('type', 'Retail', this)">
+        Retail
+        <span>Under 10 pieces</span>
+      </button>
+      <button type="button" class="opt-btn" onclick="selectOption('type', 'Wholesale', this)">
+        Wholesale
+        <span>10+ pieces</span>
+      </button>
+    </div>
 
-    <div class="footer">Direct inquiries &amp; catalog requests handled via WhatsApp</div>
+    <div class="price-box">
+      <div class="price-amount" id="price-display">₦12,600 / shirt</div>
+      <div class="price-note" id="tier-display">Retail • Fewer than 10 pieces</div>
+    </div>
+
+    <a id="wa-link" class="cta-btn" href="#">Continue to WhatsApp</a>
+
+    <div class="preview" id="msg-preview"></div>
   </div>
+
+  <script>
+    const phone = "2347026224227"; // Replace with your real WhatsApp number
+    const pricing = {
+      "280 GSM": {
+        "Retail": { price: "₦12,600 per one", note: "Retail • Lower than 10 pieces" },
+        "Wholesale": { price: "₦10,000 per one", note: "Wholesale • 10 pieces and above" }
+      },
+      "320 GSM": {
+        "Retail": { price: "₦13,600 per one", note: "Retail • Lower than 10 pieces" },
+        "Wholesale": { price: "₦11,000 per one", note: "Wholesale • 10 pieces and above" }
+      }
+    };
+
+    const state = {
+      gsm: "280 GSM",
+      type: "Retail"
+    };
+
+    function selectOption(group, value, el) {
+      state[group] = value;
+      el.parentElement.querySelectorAll(".opt-btn").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
+      updateUI();
+    }
+
+    function updateUI() {
+      const info = pricing[state.gsm][state.type];
+      document.getElementById("price-display").innerText = `${info.price} / shirt`;
+      document.getElementById("tier-display").innerText = info.note;
+
+      const text = `Hi, I saw your Snapchat ad. I want to order ${state.gsm} plain tees (${state.type} - ${info.price} per shirt). Please send available colors and sizes.`;
+      document.getElementById("wa-link").href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      document.getElementById("msg-preview").innerText = `WhatsApp message: "${text}"`;
+    }
+
+    updateUI();
+  </script>
 </body>
 </html>
