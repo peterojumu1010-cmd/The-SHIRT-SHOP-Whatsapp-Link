@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Shirt Shop™, Lagos — Plain Cotton Heavyweight Tees</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #f6f6f6;
-      color: #111;
+      color: #111111;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
@@ -31,7 +36,7 @@
       font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: #555;
+      color: #555555;
       margin-bottom: 10px;
     }
     h1 {
@@ -42,7 +47,7 @@
     }
     p.sub {
       font-size: 14px;
-      color: #555;
+      color: #555555;
       line-height: 1.5;
       margin-bottom: 22px;
     }
@@ -51,7 +56,7 @@
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 8px;
-      color: #111;
+      color: #111111;
     }
     .options {
       display: grid;
@@ -62,7 +67,7 @@
     .opt-btn {
       background: #fafafa;
       border: 1.5px solid #e2e2e2;
-      color: #111;
+      color: #111111;
       border-radius: 10px;
       padding: 12px 10px;
       font-size: 14px;
@@ -74,7 +79,7 @@
       display: block;
       font-size: 11px;
       font-weight: 500;
-      color: #666;
+      color: #666666;
       margin-top: 2px;
     }
     .opt-btn.active {
@@ -90,93 +95,173 @@
       border: 1px solid #eaeaea;
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       text-align: center;
     }
     .price-amount {
       font-size: 26px;
       font-weight: 800;
-      color: #111;
+      color: #111111;
       letter-spacing: -0.5px;
     }
     .price-note {
       font-size: 13px;
-      color: #555;
+      color: #555555;
       margin-top: 4px;
+    }
+    .field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e2e2;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #111111;
+      background: #fafafa;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: #111111;
+      background: #ffffff;
+    }
+    .info-note {
+      font-size: 12.5px;
+      color: #444444;
+      background: #f4f7f5;
+      border: 1px solid #dce6df;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      line-height: 1.5;
+      margin: 16px 0;
+    }
+    .info-note strong {
+      color: #111111;
     }
     .cta-btn {
       display: block;
       width: 100%;
-      background-color: #25D366;
+      background-color: #111111;
       color: #ffffff;
-      text-decoration: none;
+      border: none;
       font-size: 16px;
       font-weight: 700;
       padding: 16px 20px;
       border-radius: 12px;
+      cursor: pointer;
       transition: opacity 0.2s ease;
     }
-    .cta-btn:hover { opacity: 0.92; }
-    .preview {
-      margin-top: 14px;
-      font-size: 12px;
-      color: #666;
-      text-align: left;
-      line-height: 1.4;
-      padding: 0 4px;
+    .cta-btn:hover {
+      opacity: 0.9;
+    }
+    .cta-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .success-box {
+      display: none;
+      padding: 20px 10px;
+    }
+    .success-box h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #15803d;
+    }
+    .success-box p {
+      font-size: 14px;
+      color: #444444;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge">Lagos • Plain Cotton Heavyweight Tees</div>
-    <h1>Select Your Fabric &amp; Quantity</h1>
-    <p class="sub">Pick your preferred GSM and order type to see pricing and order on WhatsApp.</p>
+    <div id="form-section">
+      <div class="badge">Lagos • Plain Cotton Heavyweight Tees</div>
+      <h1>Select Your Fabric &amp; Order</h1>
+      <p class="sub">Pick your preferred GSM and order type to see pricing and request your order.</p>
 
-    <div class="q-label">1. Which fabric weight?</div>
-    <div class="options" id="gsm-group">
-      <button type="button" class="opt-btn active" onclick="selectOption('gsm', '280 GSM', this)">
-        280 GSM
-        <span>(Normal thick cotton)</span>
-      </button>
-      <button type="button" class="opt-btn" onclick="selectOption('gsm', '320 GSM', this)">
-        320 GSM
-        <span>(Very thick cotton)</span>
-      </button>
+      <div class="q-label">1. Which fabric weight?</div>
+      <div class="options" id="gsm-group">
+        <button type="button" class="opt-btn active" onclick="selectOption('gsm', '280 GSM', this)">
+          280 GSM
+          <span>(Normal thick cotton)</span>
+        </button>
+        <button type="button" class="opt-btn" onclick="selectOption('gsm', '320 GSM', this)">
+          320 GSM
+          <span>(Very thick cotton)</span>
+        </button>
+      </div>
+
+      <div class="q-label">2. How many pieces?</div>
+      <div class="options" id="type-group">
+        <button type="button" class="opt-btn active" onclick="selectOption('type', 'Retail', this)">
+          Retail
+          <span>Under 10 pieces</span>
+        </button>
+        <button type="button" class="opt-btn" onclick="selectOption('type', 'Wholesale', this)">
+          Wholesale
+          <span>10+ pieces</span>
+        </button>
+      </div>
+
+      <div class="price-box">
+        <div class="price-amount" id="price-display">₦12,600 / shirt</div>
+        <div class="price-note" id="tier-display">Retail • Lower than 10 pieces</div>
+      </div>
+
+      <form id="order-form">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Tunde" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">WhatsApp Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 0801 234 5678" required />
+        </div>
+
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="e.g. Lagos, Abuja" required />
+        </div>
+
+        <div class="info-note">
+          <strong>Payment on delivery</strong> is available within Lagos. <strong>Payment before delivery</strong> applies outside Lagos.<br /><br />
+          We will reach out to you on WhatsApp within 10 minutes to share available colors, confirm your size, and finish your order.
+        </div>
+
+        <button type="submit" id="submit-btn" class="cta-btn">Submit Order Request</button>
+      </form>
     </div>
 
-    <div class="q-label">2. How many pieces?</div>
-    <div class="options" id="type-group">
-      <button type="button" class="opt-btn active" onclick="selectOption('type', 'Retail', this)">
-        Retail
-        <span>Under 10 pieces</span>
-      </button>
-      <button type="button" class="opt-btn" onclick="selectOption('type', 'Wholesale', this)">
-        Wholesale
-        <span>10+ pieces</span>
-      </button>
+    <div id="success-section" class="success-box">
+      <h2>Order Request Received</h2>
+      <p>Thank you! We’ve got your details and will reach out to you on WhatsApp within <strong>10 minutes</strong> to share available colors, confirm your size, and finish your order.</p>
     </div>
-
-    <div class="price-box">
-      <div class="price-amount" id="price-display">₦12,600 / shirt</div>
-      <div class="price-note" id="tier-display">Retail • Fewer than 10 pieces</div>
-    </div>
-
-    <a id="wa-link" class="cta-btn" href="#">Continue to WhatsApp</a>
-
-    <div class="preview" id="msg-preview"></div>
   </div>
 
   <script>
-    const phone = "2347026224227";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJSTyZfAyCa1z4WKOTNTcMd33Gt2eA55m0q0n6IUHRwgx-bQ9X_g47U4ZB984wUDGfGQ/exec";
+
     const pricing = {
       "280 GSM": {
-        "Retail": { price: "₦12,600 per one", note: "Retail • Lower than 10 pieces" },
-        "Wholesale": { price: "₦10,000 per one", note: "Wholesale • 10 pieces and above" }
+        "Retail": { price: "₦12,600", note: "Retail • Lower than 10 pieces" },
+        "Wholesale": { price: "₦10,000", note: "Wholesale • 10 pieces and above" }
       },
       "320 GSM": {
-        "Retail": { price: "₦13,600 per one", note: "Retail • Lower than 10 pieces" },
-        "Wholesale": { price: "₦11,000 per one", note: "Wholesale • 10 pieces and above" }
+        "Retail": { price: "₦13,600", note: "Retail • Lower than 10 pieces" },
+        "Wholesale": { price: "₦11,000", note: "Wholesale • 10 pieces and above" }
       }
     };
 
@@ -196,11 +281,39 @@
       const info = pricing[state.gsm][state.type];
       document.getElementById("price-display").innerText = `${info.price} / shirt`;
       document.getElementById("tier-display").innerText = info.note;
-
-      const text = `Hi, I saw your Snapchat ad. I want to order ${state.gsm} plain tees (${state.type} - ${info.price} per shirt). Please send available colors and sizes.`;
-      document.getElementById("wa-link").href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-      document.getElementById("msg-preview").innerText = `WhatsApp message: "${text}"`;
     }
+
+    document.getElementById("order-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.innerText = "Submitting...";
+
+      const info = pricing[state.gsm][state.type];
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        gsm: state.gsm,
+        orderType: state.type,
+        price: info.price
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("form-section").style.display = "none";
+        document.getElementById("success-section").style.display = "block";
+      } catch (err) {
+        alert("Could not submit right now. Please try again.");
+        btn.disabled = false;
+        btn.innerText = "Submit Order Request";
+      }
+    });
 
     updateUI();
   </script>
